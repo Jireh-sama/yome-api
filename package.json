@@ -19,7 +19,6 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^6.2.0",
     "@biomejs/biome": "2.3.4",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.5",
