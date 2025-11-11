@@ -8,7 +8,7 @@ export default function waifuRepository(): DBRepository<Waifu> {
 	};
 
 	const findById = async (id: string) => {
-		return await prismaClient.waifu.findFirst({ where: { id } });
+		return await prismaClient.waifu.findUnique({ where: { id } });
 	};
 
 	return { findAll, findById };
