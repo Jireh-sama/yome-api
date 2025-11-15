@@ -19,11 +19,6 @@ export default function waifuController(
 	) => {
 		const id = req.params.id;
 
-		if (!id) {
-			res.status(400);
-			throw new Error("❌ 'id' is required to fetch a waifu");
-		}
-
 		const waifu = await getWaifu(id);
 
 		res.json({ waifu });
