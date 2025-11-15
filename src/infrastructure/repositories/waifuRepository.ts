@@ -1,8 +1,12 @@
-import type { Waifu } from "@prisma/client";
+import type { Waifu as WaifuPrisma } from "@prisma/client";
+import type { Waifu as WaifuDomain } from "../../domain/entities/waifu";
 import type { DBRepository } from "../../types/repository";
 import { prismaClient } from "../db/prisma/client";
 
-export default function waifuRepository(): DBRepository<Waifu> {
+export default function waifuRepository(): DBRepository<
+	WaifuPrisma,
+	WaifuDomain
+> {
 	const findAll = async () => {
 		return prismaClient.waifu.findMany();
 	};
@@ -11,5 +15,8 @@ export default function waifuRepository(): DBRepository<Waifu> {
 		return await prismaClient.waifu.findFirst({ where: { id } });
 	};
 
-	return { findAll, findById };
+	const create = async (data: WaifuDomain) => {
+		return await prismaClient.waifu.create({ data });
+	};
+	return { findAll, findById, create };
 }
