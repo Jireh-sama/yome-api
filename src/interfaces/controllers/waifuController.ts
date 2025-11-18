@@ -7,6 +7,7 @@ export default function waifuController(
 	getAllWaifu: () => Promise<WaifuPrisma[]>,
 	getWaifu: (id: string) => Promise<WaifuPrisma>,
 	createWaifu: (waifu: WaifuDomain) => Promise<WaifuPrisma>,
+	removeWaifu: (id: string) => Promise<WaifuPrisma>,
 ) {
 	const handleGetAllWaifu = async (_req: Request, res: Response) => {
 		const waifus = await getAllWaifu();
@@ -14,7 +15,7 @@ export default function waifuController(
 	};
 
 	const handleGetWaifu = async (
-		req: TypedParamsRequest<{ id: string; rawr: string }>,
+		req: TypedParamsRequest<{ id: string }>,
 		res: Response,
 	) => {
 		const id = req.params.id;
@@ -40,5 +41,21 @@ export default function waifuController(
 		res.json({ message: `Waifu ${waifu.name} has been successfully created` });
 	};
 
-	return { handleGetAllWaifu, handleGetWaifu, handleCreateWaifu };
+	const handleRemoveWaifu = async (
+		req: TypedParamsRequest<{ id: string }>,
+		res: Response,
+	) => {
+		const id = req.params.id;
+
+		const waifu = await removeWaifu(id);
+
+		res.json({ message: `Waifu ${waifu.name} has been successfully removed` });
+	};
+
+	return {
+		handleGetAllWaifu,
+		handleGetWaifu,
+		handleCreateWaifu,
+		handleRemoveWaifu,
+	};
 }

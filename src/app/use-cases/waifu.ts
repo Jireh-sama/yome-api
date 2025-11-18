@@ -46,5 +46,14 @@ export default function waifuUseCases(
 		return waifu;
 	};
 
-	return { getAllWaifu, getWaifu, createWaifu };
+	const removeWaifu = async (id: string) => {
+		if (!isObjectIdValid(id)) {
+			throw new InvalidInputError("Waifu ID is not a valid format.");
+		}
+		// Validate first if the data matches our schema
+		const waifu = await waifuRepository.remove(id);
+		return waifu;
+	};
+
+	return { getAllWaifu, getWaifu, createWaifu, removeWaifu };
 }
