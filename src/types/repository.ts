@@ -3,5 +3,5 @@ export interface DBRepository<T, K> {
 	findById: (id: string) => Promise<T | null | undefined>;
 	create: (data: K) => Promise<T>;
 	remove: (id: string) => Promise<T>;
-	update: (id: string, data: K) => Promise<T>;
+	update: (id: string, data: Partial<K>) => Promise<T>;
 }
