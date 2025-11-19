@@ -7,7 +7,10 @@ import {
 	InvalidInputError,
 	NotFoundError,
 } from "../../domain/errors/ApplicationError";
-import { WaifuSchema } from "../../domain/schemas/waifu.schema";
+import {
+	PatchWaifuSchema,
+	WaifuSchema,
+} from "../../domain/schemas/waifu.schema";
 export default function waifuUseCases(
 	waifuRepository: DBRepository<WaifuPrisma, WaifuDomain>,
 ) {
@@ -34,7 +37,7 @@ export default function waifuUseCases(
 		const result = WaifuSchema.safeParse(data);
 
 		if (!result.success) {
-			throw new InvalidInputError("Invalid waifu data format ");
+			throw new InvalidInputError("Invalid waifu data format");
 		}
 
 		const waifu = await waifuRepository.create(result.data);
@@ -55,5 +58,20 @@ export default function waifuUseCases(
 		return waifu;
 	};
 
-	return { getAllWaifu, getWaifu, createWaifu, removeWaifu };
+	const updateWaifu = async (id: string, data: Partial<WaifuDomain>) => {
+		if (!isObjectIdValid(id)) {
+			throw new InvalidInputError("Waifu ID is not a valid format.");
+		}
+
+		const result = PatchWaifuSchema.safeParse(data);
+		if (!result.success) {
+			throw new InvalidInputError("Invalid waifu data format");
+		}
+
+		const waifu = await waifuRepository.update(id, data);
+
+		return waifu;
+	};
+
+	return { getAllWaifu, getWaifu, createWaifu, removeWaifu, updateWaifu };
 }

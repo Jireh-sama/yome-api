@@ -1,21 +1,30 @@
 import type { Request, Response } from "express";
-import type { TypedBodyRequest, TypedParamsRequest } from "../../types/request";
+import type { TypedRequest } from "../../types/request";
 import type { Waifu as WaifuPrisma } from "@prisma/client";
 import type { Waifu as WaifuDomain } from "../../domain/entities/waifu";
+import type { ParamsDictionary } from "express-serve-static-core";
 
-export default function waifuController(
-	getAllWaifu: () => Promise<WaifuPrisma[]>,
-	getWaifu: (id: string) => Promise<WaifuPrisma>,
-	createWaifu: (waifu: WaifuDomain) => Promise<WaifuPrisma>,
-	removeWaifu: (id: string) => Promise<WaifuPrisma>,
-) {
+interface WaifuController {
+	getAllWaifu: () => Promise<WaifuPrisma[]>;
+	getWaifu: (id: string) => Promise<WaifuPrisma>;
+	createWaifu: (waifu: WaifuDomain) => Promise<WaifuPrisma>;
+	removeWaifu: (id: string) => Promise<WaifuPrisma>;
+	updateWaifu: (id: string, data: Partial<WaifuDomain>) => Promise<WaifuPrisma>;
+}
+export default function waifuController({
+	getAllWaifu,
+	getWaifu,
+	createWaifu,
+	removeWaifu,
+	updateWaifu,
+}: WaifuController) {
 	const handleGetAllWaifu = async (_req: Request, res: Response) => {
 		const waifus = await getAllWaifu();
 		res.json({ waifus });
 	};
 
 	const handleGetWaifu = async (
-		req: TypedParamsRequest<{ id: string }>,
+		req: TypedRequest<{ id: string }>,
 		res: Response,
 	) => {
 		const id = req.params.id;
@@ -26,7 +35,7 @@ export default function waifuController(
 	};
 
 	const handleCreateWaifu = async (
-		req: TypedBodyRequest<{ data: WaifuDomain }>,
+		req: TypedRequest<ParamsDictionary, { data: WaifuDomain }>,
 		res: Response,
 	) => {
 		const { data } = req.body;
@@ -36,20 +45,36 @@ export default function waifuController(
 			throw new Error("❌ waifu data is required");
 		}
 
-		const waifu = await createWaifu(data);
+		await createWaifu(data);
 
-		res.json({ message: `Waifu ${waifu.name} has been successfully created` });
+		res.status(201).json({ message: `Waifu has been successfully created` });
 	};
 
 	const handleRemoveWaifu = async (
-		req: TypedParamsRequest<{ id: string }>,
+		req: TypedRequest<{ id: string }>,
 		res: Response,
 	) => {
 		const id = req.params.id;
 
-		const waifu = await removeWaifu(id);
+		await removeWaifu(id);
 
-		res.json({ message: `Waifu ${waifu.name} has been successfully removed` });
+		res.json({ message: `Waifu has been successfully removed` });
+	};
+
+	const handleUpdateWaifu = async (
+		req: TypedRequest<{ id: string }, { data: Partial<WaifuDomain> }>,
+		res: Response,
+	) => {
+		const id = req.params.id;
+		const { data } = req.body;
+
+		if (!id || !data) {
+			throw new Error("❌ waifu id and data is required");
+		}
+
+		await updateWaifu(id, data);
+
+		res.json({ message: `Waifu has been successfully updated` });
 	};
 
 	return {
@@ -57,5 +82,6 @@ export default function waifuController(
 		handleGetWaifu,
 		handleCreateWaifu,
 		handleRemoveWaifu,
+		handleUpdateWaifu,
 	};
 }

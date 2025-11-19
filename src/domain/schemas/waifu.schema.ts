@@ -13,3 +13,5 @@ export const WaifuSchema = z.object({
 		.max(200, "Description can only contain up to 200 characters"),
 	imageUrl: z.string().min(1, "Image URL is required"),
 });
+
+export const PatchWaifuSchema = WaifuSchema.partial();

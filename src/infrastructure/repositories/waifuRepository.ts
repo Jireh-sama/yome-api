@@ -23,5 +23,8 @@ export default function waifuRepository(): DBRepository<
 		return await prismaClient.waifu.delete({ where: { id } });
 	};
 
-	return { findAll, findById, create, remove };
+	const update = async (id: string, data: Partial<WaifuDomain>) => {
+		return await prismaClient.waifu.update({ where: { id }, data });
+	};
+	return { findAll, findById, create, remove, update };
 }
