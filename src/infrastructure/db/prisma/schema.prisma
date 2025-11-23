@@ -17,6 +17,7 @@ model User {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   username  String
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Waifu {
@@ -24,7 +25,9 @@ model Waifu {
   name        String
   anime       String
   traits      String[]
-  popularity  Int
+  popularity  Int      @default(0)
   description String
   imageUrl    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

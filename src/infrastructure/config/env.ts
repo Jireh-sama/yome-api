@@ -12,7 +12,6 @@ const envSchema = z.object({
 let env: z.infer<typeof envSchema>;
 
 try {
-	// eslint-disable-next-line node/no-process-env
 	env = envSchema.parse(process.env);
 } catch (error) {
 	if (error instanceof z.ZodError) {
@@ -26,5 +25,4 @@ try {
 	process.exit(1);
 }
 
-// eslint-disable-next-line node/no-process-env
 export { env };

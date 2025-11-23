@@ -20,3 +20,9 @@ export class InvalidInputError extends ApplicationError {
 		super(message, 400);
 	}
 }
+
+export class CreationFailedError extends ApplicationError {
+	constructor(message: string = "Failed to create resource") {
+		super(message, 500);
+	}
+}

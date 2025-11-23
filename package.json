@@ -11,6 +11,7 @@
 		"test": "vitest run",
 		"typecheck": "tsc --noEmit",
 		"prepare": "husky",
+		"prisma:studio": "pnpm prisma studio",
 		"prisma:generate": "pnpm prisma generate",
 		"prisma:push": "pnpm prisma db push",
 		"prisma:seed": "tsx src/infrastructure/db/prisma/seed.ts"
@@ -22,18 +23,19 @@
 	},
 	"dependencies": {
 		"@prisma/client": "^6.19.0",
-		"@types/express-serve-static-core": "^5.1.0",
 		"cors": "^2.8.5",
 		"dotenv": "^17.2.3",
 		"express": "^5.1.0",
 		"helmet": "^8.1.0",
 		"morgan": "^1.10.1",
+		"redis": "^5.10.0",
 		"zod": "^4.1.12"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.4",
 		"@types/cors": "^2.8.19",
 		"@types/express": "^5.0.5",
+		"@types/express-serve-static-core": "^5.1.0",
 		"@types/morgan": "^1.9.10",
 		"@types/node": "^24.9.2",
 		"@types/supertest": "^6.0.3",
