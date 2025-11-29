@@ -4,4 +4,9 @@ const redisClient = createClient();
 
 redisClient.on("error", (err) => console.error("Redis error: ", err));
 
-export default redisClient;
+const connectToRedisClient = async () => {
+	await redisClient.connect();
+	console.log("✅ Successfully connected to Redis Client");
+};
+
+export { connectToRedisClient, redisClient };
