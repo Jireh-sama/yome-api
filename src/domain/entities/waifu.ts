@@ -1,8 +1,10 @@
 export interface Waifu {
+	slug: string;
 	name: string;
-	anime: string;
+	birthday: Date;
 	traits: string[];
 	popularity: number;
 	description: string;
 	imageUrl: string;
+	animeId: string;
 }
