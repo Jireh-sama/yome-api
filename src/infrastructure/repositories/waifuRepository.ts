@@ -9,7 +9,7 @@ export default function waifuRepository(): DBRepository<
 	WaifuDomain
 > {
 	const findAll = async () => {
-		const key = "waifu:all";
+		const key = "waifus:all";
 		const cached = await redisClient.get(key);
 		if (cached) {
 			return JSON.parse(cached);
