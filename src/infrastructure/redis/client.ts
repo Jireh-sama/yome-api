@@ -2,7 +2,13 @@ import { createClient } from "redis";
 
 const redisClient = createClient();
 
-redisClient.on("error", (err) => console.error("Redis error: ", err));
+redisClient.on("error", (err: Error & { code: string | number }) => {
+	if (err.code && err.code === "ECONNREFUSED") {
+		console.error("❌ Error Failed to connect to Redis Client");
+	} else {
+		console.error("Redis error: ", err);
+	}
+});
 
 const connectToRedisClient = async () => {
 	await redisClient.connect();
