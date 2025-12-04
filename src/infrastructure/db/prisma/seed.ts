@@ -25,13 +25,9 @@ async function main() {
 		animeSeed.map(async (anime) => prismaClient.anime.create({ data: anime })),
 	);
 
-	const animeMap = animeCollection.reduce(
-		(acc, anime) => {
-			acc[anime.name] = anime.id;
-			return acc;
-		},
-		{} as Record<string, string>,
-	);
+	const animeMap = Object.fromEntries(
+		animeCollection.map((anime) => [anime.name, anime.id]),
+	) as Record<string, string>;
 
 	const waifuSeed = [
 		{
