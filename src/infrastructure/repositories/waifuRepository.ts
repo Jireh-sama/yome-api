@@ -17,7 +17,7 @@ export default function waifuRepository(): DBRepository<
 
 		const waifus = await prismaClient.waifu.findMany();
 
-		await redisClient.set(key, JSON.stringify(waifus));
+		await redisClient.set(key, JSON.stringify(waifus), { EX: 60 });
 
 		return waifus;
 	};
