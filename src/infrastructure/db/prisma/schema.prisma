@@ -14,20 +14,38 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  username  String
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  username String
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model Waifu {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String   @unique
   name        String
-  anime       String
+  birthday    DateTime
   traits      String[]
   popularity  Int      @default(0)
   description String
   imageUrl    String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  anime   Anime  @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  animeId String @db.ObjectId
+}
+
+model Anime {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String   @unique
+  name        String
+  releaseDate DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  waifus Waifu[]
 }

@@ -1,9 +1,9 @@
 import startApp from "./app.js";
-import redisClient from "./infrastructure/redis/client.js";
+import { connectToRedisClient } from "./infrastructure/redis/client.js";
 
 const main = async () => {
 	try {
-		await redisClient.connect();
+		await connectToRedisClient();
 		startApp();
 	} catch (error) {
 		console.error("❌ App failed to start: ", error);

@@ -3,7 +3,6 @@ import type { TypedRequest } from "../../types/request";
 import type { Waifu as WaifuPrisma } from "@prisma/client";
 import type { Waifu as WaifuDomain } from "../../domain/entities/waifu";
 import type { ParamsDictionary } from "express-serve-static-core";
-import client from "../../infrastructure/redis/client";
 interface WaifuController {
 	getAllWaifu: () => Promise<WaifuPrisma[]>;
 	getWaifu: (id: string) => Promise<WaifuPrisma>;
@@ -19,15 +18,7 @@ export default function waifuController({
 	updateWaifu,
 }: WaifuController) {
 	const handleGetAllWaifu = async (_req: Request, res: Response) => {
-		const key = "waifus";
-		const cached = await client.get(key);
-		if (cached) {
-			return res.json({ source: "cache", waifus: JSON.parse(cached) });
-		}
-
 		const waifus = await getAllWaifu();
-		await client.set(key, JSON.stringify(waifus));
-
 		res.json({ waifus });
 	};
 

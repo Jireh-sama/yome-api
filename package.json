@@ -11,9 +11,9 @@
 		"test": "vitest run",
 		"typecheck": "tsc --noEmit",
 		"prepare": "husky",
-		"prisma:studio": "pnpm prisma studio",
-		"prisma:generate": "pnpm prisma generate",
-		"prisma:push": "pnpm prisma db push",
+		"prisma:studio": "pnpm prisma studio --schema=./src/infrastructure/db/prisma/schema.prisma",
+		"prisma:generate": "pnpm prisma generate --schema=./src/infrastructure/db/prisma/schema.prisma",
+		"prisma:push": "pnpm prisma db push --schema=./src/infrastructure/db/prisma/schema.prisma",
 		"prisma:seed": "tsx src/infrastructure/db/prisma/seed.ts"
 	},
 	"lint-staged": {
